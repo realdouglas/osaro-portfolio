@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Osaro | Building the Future</title>
     <style>
-        /* CSS: Now using Gold */
+        /* CSS: Gold Theme */
         body {
             margin: 0;
             padding: 0;
@@ -13,25 +13,35 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #0f0f0f; /* Even Darker Background */
+            background-color: #0f0f0f;
             font-family: 'Arial', sans-serif;
             color: #ffffff;
             text-align: center;
+            transition: background-color 0.5s; /* Smooth transition */
         }
 
         .container {
             padding: 3rem;
-            border: 1px solid #FFD700; /* Gold Border */
+            border: 1px solid #FFD700;
             border-radius: 15px;
             background-color: #1a1a1a;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); /* Gold Glow */
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
         }
 
         h1 {
             font-size: 3.5rem;
             margin-bottom: 0.5rem;
             letter-spacing: 2px;
-            color: #FFD700; /* Gold Text */
+            color: #FFD700;
+        }
+
+        #greeting {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: lighter;
         }
 
         p {
@@ -49,36 +59,59 @@
         .btn {
             display: inline-block;
             padding: 12px 25px;
-            background-color: #FFD700; /* Gold Button */
+            background-color: #FFD700;
             color: #000000;
             text-decoration: none;
             font-weight: bold;
             border-radius: 5px;
-            transition: transform 0.2s;
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            border: 2px solid #FFD700;
-            color: #FFD700;
+            cursor: pointer; /* Shows the little hand icon */
+            border: none;
         }
 
         .btn:hover {
-            transform: scale(1.05); /* Slight grow effect on hover */
+            transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <div id="greeting">Hello...</div>
+        
         <h1>Osaro</h1>
         <p>Architecting Cloud & AI Automation</p>
         
         <div class="btn-group">
-            <a href="#" class="btn">My Projects</a>
-            <a href="#" class="btn btn-secondary">LinkedIn</a>
+            <button class="btn" onclick="showTime()">Check Time</button>
+            <a href="#" class="btn" style="background:transparent; border:1px solid #FFD700; color:#FFD700">LinkedIn</a>
         </div>
+        
+        <p id="time-display" style="margin-top: 20px; color: #FFD700; font-size: 1.5rem;"></p>
     </div>
+
+    <script>
+        // 1. Determine the Greeting based on Time
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('greeting');
+
+        if (hour < 12) {
+            greetingElement.innerText = "Good Morning, User";
+        } else if (hour < 18) {
+            greetingElement.innerText = "Good Afternoon, User";
+        } else {
+            greetingElement.innerText = "Good Evening, User";
+        }
+
+        // 2. The function that runs when you click the button
+        function showTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('time-display').innerText = "Current System Time: " + timeString;
+            
+            // Let's also change the button text
+            document.querySelector('.btn').innerText = "Update Time";
+        }
+    </script>
 
 </body>
 </html>
